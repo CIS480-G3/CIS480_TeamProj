@@ -4,11 +4,23 @@
 This project explores general industrial predictive maintenance using a public, synthetic dataset. The hypothetical stakeholder is a maintenance manager looking to systematically identify and flag likely failures preemptively.
 
 ## Team Info
-* **Authors:** Anthony Fuentes, Alex Johnson, Joey Brekan, Abraham Perez
+- **Authors:** Anthony Fuentes, Alex Johnson, Joey Brekan, Abraham Perez
+
+## Quick Links
+The links below provide direct access to the main project files and supporting documentation
+
+- **[Model results script](https://github.com/CIS480-G3/CIS480_TeamProj/blob/main/notebooks/output2_matrices.py)** – Runs the baseline and trained-model evaluation and prints the confusion-matrix metrics.
+- **[Data pipeline](https://github.com/CIS480-G3/CIS480_TeamProj/blob/main/src/pipeline.py)** – Downloads and prepares the AI4I dataset.
+- **[Tests and validation](https://github.com/CIS480-G3/CIS480_TeamProj/tree/main/tests)** – Browse the automated test suite.
+- **[Notebooks and analysis scripts](https://github.com/CIS480-G3/CIS480_TeamProj/tree/main/notebooks)** – Browse the project's analysis and result files.
+- **[Sample input data](https://github.com/CIS480-G3/CIS480_TeamProj/blob/main/data/sample/sample_input.csv)** – Small sample file included in the repository.
+- **[Model governance](https://github.com/CIS480-G3/CIS480_TeamProj/blob/main/docs/GOVERNANCE.md)** – Documents the model's intended use, evaluation limits, and governance decisions.
+- **[Release checklist](https://github.com/CIS480-G3/CIS480_TeamProj/blob/main/docs/RELEASE_CHECKLIST.md)** – Tracks release-readiness checks.
+- **[Project handoff guide](https://github.com/CIS480-G3/CIS480_TeamProj/blob/main/docs/HANDOFF.md)** – Provides project handoff information.
 
 ## Business Problem & Objectives
-* **Problem:** Unexpected machine failure leading to downtime.
-* **Objective:** A trained classifier compared against a simple baseline. The MVP is designed to test operating measurements for a signal reliable enough to predict failures within test data.
+- **Problem:** Unexpected machine failure leading to downtime.
+- **Objective:** A trained classifier compared against a simple baseline. The MVP is designed to test operating measurements for a signal reliable enough to predict failures within test data.
 
 
 ## Data Source
@@ -34,9 +46,9 @@ A synthetic predictive maintenance dataset designed to allow for real-world mach
 | 13 | RNF                 | Target  | Integer     |  
 
 ## Tech Stack & Tools
-* **Language:** Python 3.14
-* **Libraries:** Pandas, NumPy, Scikit-learn, pytest, [see requirements.txt for more information]
-* **Programs**: Python compatible IDE (VS Code), Jupyter Notebook, git
+- **Language:** Python 3.14
+- **Libraries:** Pandas, NumPy, Scikit-learn, pytest, [see requirements.txt for more information]
+- **Programs**: Python compatible IDE (VS Code), Jupyter Notebook, git
 
 ## Insights
 *As of 11/14/2026*  
