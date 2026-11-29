@@ -1,0 +1,60 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\user\Downloads\release-w13\CIS480_TeamProj\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\user\Downloads\release-w13\CIS480_TeamProj
+configfile: pyproject.toml
+plugins: platformdirs-4.14.8
+collecting ... collected 7 items
+
+tests/test_pipeline_preprocessing.py::test_processed_columns_match_expected FAILED [ 14%]
+tests/test_pipeline_preprocessing.py::test_processed_removes_identifier_and_failure_mode_columns FAILED [ 28%]
+tests/test_pipeline_preprocessing.py::test_processed_row_count_matches_raw PASSED [ 42%]
+tests/test_pipeline_preprocessing.py::test_processed_has_no_missing_values PASSED [ 57%]
+tests/test_pipeline_preprocessing.py::test_processing_does_not_add_duplicate_rows PASSED [ 71%]
+tests/test_pipeline_preprocessing.py::test_type_is_one_hot_encoded PASSED [ 85%]
+tests/test_pipeline_preprocessing.py::test_machine_failure_is_binary PASSED [100%]
+
+================================== FAILURES ===================================
+____________________ test_processed_columns_match_expected ____________________
+
+pipeline_output = (        UID Product ID Type  Air temperature  ...  HDF  PWF  OSF  RNF
+0         1     M14860    M            298.1  .... 308.7  ...   False   False
+9999            299.0                308.7  ...   False    True
+
+[10000 rows x 10 columns])
+
+    def test_processed_columns_match_expected(pipeline_output):
+        _, processed = pipeline_output
+>       assert list(processed.columns) == EXPECTED_PROCESSED_COLUMNS
+E       AssertionError: assert ['Air tempera...failure', ...] == ['Air tempera...failure', ...]
+E         
+E         At index 6 diff: 'RNF' != 'Type_H'
+E         Left contains one more item: 'Type_M'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               'Air temperature',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_pipeline_preprocessing.py:48: AssertionError
+_________ test_processed_removes_identifier_and_failure_mode_columns __________
+
+pipeline_output = (        UID Product ID Type  Air temperature  ...  HDF  PWF  OSF  RNF
+0         1     M14860    M            298.1  .... 308.7  ...   False   False
+9999            299.0                308.7  ...   False    True
+
+[10000 rows x 10 columns])
+
+    def test_processed_removes_identifier_and_failure_mode_columns(pipeline_output):
+        _, processed = pipeline_output
+        for column in REMOVED_COLUMNS:
+>           assert column not in processed.columns
+E           AssertionError: assert 'RNF' not in Index(['Air temperature', 'Process temperature', 'Rotational speed', 'Torque',\n       'Tool wear', 'Machine failure', 'RNF', 'Type_H', 'Type_L', 'Type_M'],\n      dtype='str')
+E            +  where Index(['Air temperature', 'Process temperature', 'Rotational speed', 'Torque',\n       'Tool wear', 'Machine failure', 'RNF', 'Type_H', 'Type_L', 'Type_M'],\n      dtype='str') =       Air temperature  Process temperature  ...  Type_L  Type_M\n0               298.1                308.6  ...   False    True\n1               298.2                308.7  ...    True   False\n2               298.1                308.5  ...    True   False\n3               298.2                308.6  ...    True   False\n4               298.2                308.7  ...    True   False\n...               ...                  ...  ...     ...     ...\n9995            298.8                308.4  ...   False    True\n9996            298.9                308.4  ...   False   False\n9997            299.0                308.6  ...   False    True\n9998            299.0                308.7  ...   False   False\n9999            299.0                308.7  ...   False    True\n\n[10000 rows x 10 columns].columns
+
+tests\test_pipeline_preprocessing.py:55: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_pipeline_preprocessing.py::test_processed_columns_match_expected
+FAILED tests/test_pipeline_preprocessing.py::test_processed_removes_identifier_and_failure_mode_columns
+========================= 2 failed, 5 passed in 2.79s =========================

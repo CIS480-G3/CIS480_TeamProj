@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\user\Downloads\release-w13\CIS480_TeamProj
+configfile: pyproject.toml
+plugins: platformdirs-4.14.8
+collected 28 items
+
+tests\test_classification_metrics.py .....                               [ 17%]
+tests\test_confusion_matrix_numpy.py .                                   [ 21%]
+tests\test_ingest_pipeline.py .......                                    [ 46%]
+tests\test_model.py ........                                             [ 75%]
+tests\test_pipeline_preprocessing.py .......                             [100%]
+
+============================= 28 passed in 8.33s ==============================

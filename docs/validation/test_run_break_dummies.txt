@@ -1,0 +1,112 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\user\Downloads\release-w13\CIS480_TeamProj\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\user\Downloads\release-w13\CIS480_TeamProj
+configfile: pyproject.toml
+plugins: platformdirs-4.14.8
+collecting ... collected 7 items
+
+tests/test_pipeline_preprocessing.py::test_processed_columns_match_expected FAILED [ 14%]
+tests/test_pipeline_preprocessing.py::test_processed_removes_identifier_and_failure_mode_columns PASSED [ 28%]
+tests/test_pipeline_preprocessing.py::test_processed_row_count_matches_raw PASSED [ 42%]
+tests/test_pipeline_preprocessing.py::test_processed_has_no_missing_values PASSED [ 57%]
+tests/test_pipeline_preprocessing.py::test_processing_does_not_add_duplicate_rows PASSED [ 71%]
+tests/test_pipeline_preprocessing.py::test_type_is_one_hot_encoded FAILED [ 85%]
+tests/test_pipeline_preprocessing.py::test_machine_failure_is_binary PASSED [100%]
+
+================================== FAILURES ===================================
+____________________ test_processed_columns_match_expected ____________________
+
+pipeline_output = (        UID Product ID Type  Air temperature  ...  HDF  PWF  OSF  RNF
+0         1     M14860    M            298.1  ....  308.7  ...   False   False
+9999            299.0                308.7  ...   False    True
+
+[10000 rows x 8 columns])
+
+    def test_processed_columns_match_expected(pipeline_output):
+        _, processed = pipeline_output
+>       assert list(processed.columns) == EXPECTED_PROCESSED_COLUMNS
+E       AssertionError: assert ['Air tempera...failure', ...] == ['Air tempera...failure', ...]
+E         
+E         At index 6 diff: 'Type_L' != 'Type_H'
+E         Right contains one more item: 'Type_M'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               'Air temperature',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_pipeline_preprocessing.py:48: AssertionError
+________________________ test_type_is_one_hot_encoded _________________________
+
+pipeline_output = (        UID Product ID Type  Air temperature  ...  HDF  PWF  OSF  RNF
+0         1     M14860    M            298.1  ....  308.7  ...   False   False
+9999            299.0                308.7  ...   False    True
+
+[10000 rows x 8 columns])
+
+    def test_type_is_one_hot_encoded(pipeline_output):
+        _, processed = pipeline_output
+        type_columns = ["Type_H", "Type_L", "Type_M"]
+>       assert (processed[type_columns].sum(axis=1) == 1).all()
+                ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_pipeline_preprocessing.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\pandas\core\frame.py:4336: in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pandas\core\indexes\base.py:6557: in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = Index(['Air temperature', 'Process temperature', 'Rotational speed', 'Torque',
+       'Tool wear', 'Machine failure', 'Type_L', 'Type_M'],
+      dtype='str')
+key = Index(['Type_H', 'Type_L', 'Type_M'], dtype='str')
+indexer = array([-1,  6,  7]), axis_name = 'columns'
+
+    def _raise_if_missing(
+        self, key: Index, indexer: npt.NDArray[np.intp], axis_name: str_t
+    ) -> None:
+        """
+        Check that indexer can be used to return a result.
+    
+        e.g. at least one element was found,
+        unless the list of keys was actually empty.
+    
+        Parameters
+        ----------
+        key : Index
+            Targeted labels (only used to show correct error message).
+        indexer: np.ndarray[np.intp]
+            Indices corresponding to the key,
+            (with -1 indicating not found).
+        axis_name : str
+    
+        Raises
+        ------
+        KeyError
+            If at least one key was requested but none was found.
+        """
+        if len(key) == 0:
+            return
+    
+        # Count missing values
+        missing_mask = indexer < 0
+        nmissing = missing_mask.sum()
+    
+        if nmissing:
+            if nmissing == len(indexer):
+                raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+    
+            not_found = list(ensure_index(key)[missing_mask.nonzero()[0]].unique())
+>           raise KeyError(f"{not_found} not in index")
+E           KeyError: "['Type_H'] not in index"
+
+.venv\Lib\site-packages\pandas\core\indexes\base.py:6609: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_pipeline_preprocessing.py::test_processed_columns_match_expected
+FAILED tests/test_pipeline_preprocessing.py::test_type_is_one_hot_encoded - K...
+========================= 2 failed, 5 passed in 2.96s =========================

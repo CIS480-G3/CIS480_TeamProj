@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\user\Downloads\release-w13\CIS480_TeamProj\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\user\Downloads\release-w13\CIS480_TeamProj
+configfile: pyproject.toml
+plugins: platformdirs-4.14.8
+collecting ... collected 7 items
+
+tests/test_pipeline_preprocessing.py::test_processed_columns_match_expected PASSED [ 14%]
+tests/test_pipeline_preprocessing.py::test_processed_removes_identifier_and_failure_mode_columns PASSED [ 28%]
+tests/test_pipeline_preprocessing.py::test_processed_row_count_matches_raw PASSED [ 42%]
+tests/test_pipeline_preprocessing.py::test_processed_has_no_missing_values PASSED [ 57%]
+tests/test_pipeline_preprocessing.py::test_processing_does_not_add_duplicate_rows PASSED [ 71%]
+tests/test_pipeline_preprocessing.py::test_type_is_one_hot_encoded PASSED [ 85%]
+tests/test_pipeline_preprocessing.py::test_machine_failure_is_binary PASSED [100%]
+
+============================== 7 passed in 3.89s ==============================
