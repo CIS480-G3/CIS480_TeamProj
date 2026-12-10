@@ -23,8 +23,8 @@ The team accepted a 10% false alarm rate as its evaluation guideline. The observ
 | Were limitations and prohibited uses documented? | Yes — team review pending | Sections 3 and 4 of this document |
 | Was the 10% false alarm guideline established? | Yes | Team decision |
 | Did the model meet the false alarm guideline? | No | Observed rate was 10.14% |
-| Was the final `demo-w10` tag created and tested? | Yes | 21 tests passed in a fresh clone |
-| Were final model results verified on `demo-w10`? | Yes | Output2 reproduced the expected confusion matrix and metrics |
+| Was the final `release-w16` tag created and tested? | Yes | 28 tests passed in a fresh clone |
+| Were final model results verified on `release-w16`? | Yes | Output2 reproduced the expected confusion matrix and metrics |
 | Did the team review the governance requirements? | Yes | Team review and confirmation |
 
 ## 3. Intended and Prohibited Uses
@@ -58,7 +58,7 @@ The model may be demonstrated in class as an educational decision-support tool. 
 
 ## 5. Testing and Evidence
 
-The demo-m08 version previously reported 16 passing tests. The subsequent metric-reporting change added five classification-metric tests. On October 28, 2026, the test suite on main reported 21 passing tests.
+The demo-m08 version previously reported 16 passing tests. The subsequent metric-reporting change added five classification-metric tests. On October 28, 2026, the test suite on demo-w10 reported 21 passing tests. As of November 29, 2026, the seven additional tests were added. With release-w16, the test suite reports 28 passing tests.
 
 The updated Output 2 reports precision and F1 alongside recall. The recorded run reported precision of 20.0% and F1 of 0.3131 for the model at the 0.66 cutoff. For the baseline, precision was reported as not applicable and F1 was 0.0.
 
