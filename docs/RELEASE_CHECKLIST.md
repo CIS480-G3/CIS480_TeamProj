@@ -19,22 +19,22 @@
 | Complete | Task | Owner |
 |---|---|---|
 | [X] | Run pytest using the selected Python version | Alex |
-| [X] | Obtain approval from all team members before tagging | Everyone |
-| [X] | Create and push the final verified release tag | Alex |
-| [X] | Complete an independent clean run using only the release tag and README | Abraham |
-| [X] | Document clean-run steps, failures, and results | Abraham |
+| [ ] | Obtain approval from all team members before tagging | Everyone |
+| [ ] | Create and push the final verified release tag | Alex |
+| [ ] | Complete an independent clean run using only the release tag and README | Abraham |
+| [ ] | Document clean-run steps, failures, and results | Abraham |
 | [ ] | Verify expected outputs: 2,000 machines, 245 alerts, 68 failures, 49 caught, 196 false alarms | Abraham |
-| [X] | Address clean-run issues and retest any affected components | Alex |
+| [ ] | Address clean-run issues and retest any affected components | Alex |
 
 ## 3. Final Report and Submission
 
 | Complete | Task | Owner |
 |---|---|---|
-| [ ] | Review T12 Sections 1–10 and identify necessary revisions | Anthony |
-| [X] | Revise results and limitations sections | Abraham |
-| [X] | Revise requirements and traceability sections | Joey |
-| [X] | Review revised report sections for consistency and accuracy | Everyone |
-| [X] | Assemble release link, checklist, clean-run record, contribution evidence, and AI-use disclosure | Anthony |
+| [ ] | Review M16 Sections 1–10 and identify necessary revisions | Anthony |
+| [ ] | Revise results and limitations sections | Abraham |
+| [ ] | Revise requirements and traceability sections | Joey |
+| [ ] | Review revised report sections for consistency and accuracy | Everyone |
+| [ ] | Assemble release link, checklist, clean-run record, contribution evidence, and AI-use disclosure | Anthony |
 | [ ] | Complete accessibility check and submit final package to Canvas | Anthony |
 
 ## Release Information
