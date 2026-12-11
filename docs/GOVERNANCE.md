@@ -3,7 +3,7 @@
 **Project:** Predictive Maintenance Classification  
 **Team:** CIS480 Group 3  
 **Owner:** Joey Brekan  
-**Last Updated:** November 1, 2026
+**Last Updated:** December 10, 2026
 
 ## 1. Purpose and Scope
 
