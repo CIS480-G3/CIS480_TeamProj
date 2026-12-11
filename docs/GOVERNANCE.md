@@ -62,7 +62,7 @@ The demo-m08 version previously reported 16 passing tests. The subsequent metric
 
 The updated Output 2 reports precision and F1 alongside recall. The recorded run reported precision of 20.0% and F1 of 0.3131 for the model at the 0.66 cutoff. For the baseline, precision was reported as not applicable and F1 was 0.0.
 
-These results verify the recorded calculations and reporting behavior. The final demo-w10 release must still be verified using a fresh clone of that tag.
+These results verify the recorded calculations and reporting behavior. The final release-w16 release must still be verified using a fresh clone of that tag.
 
 Model results from `demo-m08`:
 
@@ -87,6 +87,19 @@ Model results from `demo-w09`:
 | False alarm rate | 10.14% |
 
 Model results from `demo-w10`:
+
+| Measure | Result |
+|---|---:|
+| True negatives | 1,736 |
+| False positives | 196 |
+| False negatives | 19 |
+| True positives | 49 |
+| Recall | 72.06% |
+| False alarm rate | 10.14% |
+| Precision | 20.0% |
+| F1 | 0.3131 |
+
+Model results from `release-w16`:
 
 | Measure | Result |
 |---|---:|
